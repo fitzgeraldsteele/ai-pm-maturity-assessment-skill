@@ -1,3 +1,5 @@
+
+
 # AI PM Maturity Assessment
 
 A skill for benchmarking how effectively a product management team uses AI across the full product lifecycle. Works with Claude Code and GitHub Copilot.
@@ -69,7 +71,7 @@ Once installed, invoke it when you want to:
 
 - `.claude/skills/ai-pm-maturity-assessment/SKILL.md` — Skill definition, rubric, assessment workflow, and output format (works with Claude Code and GitHub Copilot)
 - `.github/agents/ai-pm-assessor.agent.md` — Custom agent definition for GitHub Copilot
-- `AI in Product Management — Lifecycle Rubric & Benchmark Guide.md` — Full rubric with sourcing and best-practice signals for each phase
+- `examples/ai-pm-maturity-assessment-example.md` — Example assessment output
 
 ## Sources
 
