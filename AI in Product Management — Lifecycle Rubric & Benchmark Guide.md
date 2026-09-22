@@ -1,3 +1,5 @@
+> Historical background guide. The normative scoring rules are now in `skills/ai-pm-maturity-assessment/references/rubric.md`. Podcast examples and organizational tactics below are not requirements for a high score. Source claims have not been reverified for release 1.0.0.
+
 # AI in Product Management: Lifecycle Rubric & Benchmark Guide
 
 **Synthesized from 40+ episodes of Lenny's Podcast (January 2025 – April 2026)**

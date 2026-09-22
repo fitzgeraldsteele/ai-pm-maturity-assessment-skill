@@ -1,0 +1,7 @@
+.deps/
+.venv/
+__pycache__/
+dist/
+evals/runs/
+evals/packets/
+*.local.json

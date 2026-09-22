@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ai-pm-maturity-assessment-skill",
+  "version": "1.0.0",
+  "description": "Evidence-based assessment of AI adoption across 12 product management lifecycle phases.",
+  "author": {"name": "Fitzgerald Steele"},
+  "repository": "https://github.com/fitzgeraldsteele/ai-pm-maturity-assessment-skill",
+  "keywords": ["product-management", "assessment", "ai-maturity"]
+}

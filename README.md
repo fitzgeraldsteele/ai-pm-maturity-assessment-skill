@@ -1,76 +1,111 @@
-# AI PM Maturity Assessment
+# AI PM Maturity Assessment — 1.0.0
 
-A skill for benchmarking how effectively a product management team uses AI across the full product lifecycle. Works with Claude Code and GitHub Copilot.
+An evidence-based assessment of a product management team's AI practices across
+12 lifecycle phases. Packaged for **Agent Plugins specification 1.0.0**, with a
+native Codex manifest and a standalone skill for other Agent Skills clients.
 
-## What It Does
+The assessment distinguishes demonstrated use, interview claims, missing evidence,
+and explicit non-adoption. Scores use common evidence thresholds rather than a
+checklist of vendors, prompting techniques, or organizational restructuring.
+This is a practice assessment, not an industry percentile or employee rating.
 
-Produces an honest, evidence-based assessment of a PM team's AI maturity. Scores 12 PM lifecycle phases on a 0–5 scale, identifies strengths and gaps, and generates concrete next steps — grounded in real workspace artifacts, not self-reported estimates.
+## Install and use
 
-## The 12 Lifecycle Phases
+For an Agent Plugins 1.0 client, load this repository as the plugin directory,
+or extract the release ZIP and load its `ai-pm-maturity-assessment-skill/` folder.
+The portable entrypoint is root `plugin.json`; skills are discovered in `skills/`.
+Use your client's local-plugin installation mechanism. Nothing runs on install:
+there are no hooks, MCP servers, network dependencies, or model credentials.
 
-1. Product Discovery & Market Research
-2. Analyzing Customer Feedback & User Research
-3. Competitive Analysis & Market Intelligence
-4. Requirements Gathering & PRD Writing
-5. Metrics Definition & Success Criteria
-6. Design & Prototyping
-7. Stakeholder Alignment & Communication
-8. Developer Communication & Technical Specs
-9. Building, Coding & Implementation
-10. Testing, QA & AI Evals
-11. Launch, Growth & Distribution
-12. Team Structure, Hiring & AI Adoption
+For a standalone skill installation, copy the **entire**
+`skills/ai-pm-maturity-assessment/` directory into your client's skills directory
+(for example, `.claude/skills/` for a Claude project). References and the score
+helper must travel with `SKILL.md`. This repository also keeps an identical
+legacy copy at `.claude/skills/ai-pm-maturity-assessment/` for existing users.
+Install only one copy per client to avoid duplicate discovery.
 
-## Scoring Scale
+For Codex plugin loaders that use `.codex-plugin/plugin.json`, that compatibility
+manifest points to the same canonical skill. It is not the portable 1.0 manifest.
+The optional Copilot agent in `.github/agents/` uses the legacy skill path; copy
+both the agent and complete legacy skill directory when using that route.
+Client discovery conventions may differ; the ZIP's format has been validated,
+but installation in every client is not claimed.
 
-| Score | Label | Definition |
-|:-----:|-------|------------|
-| 0 | Not Started | No AI in this area |
-| 1 | Experimented | Ad-hoc or one-off use |
-| 2 | Emerging | Some tooling, not yet systematic |
-| 3 | Established | Repeatable workflows; regular use |
-| 4 | Advanced | AI-native with feedback loops |
-| 5 | Best Practice | Full coverage; team-wide; evolving |
+Example request:
 
-## Installation
+> Assess our platform PM team's AI maturity for the last quarter using the
+> documents in this workspace. Show evidence gaps separately from non-adoption,
+> and recommend the three most useful improvements. Do not ask follow-up questions.
 
-### Claude Code
+Ask for JSON to get the versioned [assessment contract](skills/ai-pm-maturity-assessment/references/assessment.schema.json).
+Ordinary requests receive a readable report. For interview-only assessments,
+provide concrete practices, cadence, review methods, and examples.
 
-Copy the skill into your project's `.claude/skills/` directory:
+## Scores and coverage
 
-```bash
-# From your project root
-git clone https://github.com/fitzgeraldsteele/ai-pm-maturity-assessment-skill /tmp/ai-pm-skill
-cp -r /tmp/ai-pm-skill/.claude/skills/ai-pm-maturity-assessment .claude/skills/
+| Score | Meaning |
+| --- | --- |
+| 0 | Confirmed no AI use |
+| 1 | Ad-hoc experimentation |
+| 2 | Reusable method with demonstrated use |
+| 3 | Repeated shared workflow with quality checks |
+| 4 | Owned, measured feedback loop with checked improvements |
+| 5 | Sustained adoption, material use-case coverage, and measured benefit across review cycles |
+
+Missing evidence is **unknown**, not zero. N/A requires an explicit scope reason
+and consideration of domain equivalents. Phase scores are integers; confidence
+is separate. Aggregates exclude unknown/N/A phases and always show coverage.
+Weights default to equal and can be customized only before scoring.
+See the [rubric](skills/ai-pm-maturity-assessment/references/rubric.md) for all
+12 phases and the [reporting contract](skills/ai-pm-maturity-assessment/references/reporting.md)
+for arithmetic, confidence, and deliverables.
+
+## Develop, validate, package
+
+Python 3.10+ is required for development tools; only the standard library is
+needed by the installed skill's arithmetic helper. From the repository root:
+
+```sh
+python -m pip install -r requirements-dev.txt
+python scripts/package.py sync
+python scripts/package.py validate
+python -m unittest discover -s tests -v
+python scripts/package.py build
 ```
 
-The skill is then available in any Claude Code session within that project.
+The build produces a reproducible ZIP and SHA-256 checksum in `dist/`. It includes
+only manifests and the complete canonical skill, excluding eval answer keys,
+local dependencies, historical documents, and duplicate discovery paths.
+Edit `skills/` first; `sync` refreshes the legacy copy. CI fails if copies drift.
+The checked-in official manifest schema enables offline validation; the validator
+also checks local skill references and package containment.
 
-### GitHub Copilot (VS Code)
+## Evaluations
 
-Copilot recognizes skills in `.claude/skills/` automatically — same install as above. The skill will be available as a slash command in Copilot Chat once the files are present in your repo.
+See [evals/README.md](evals/README.md) for repeated model runs, imports, regression
+gates, baseline promotion, and human review. The harness accepts any model via a
+JSON stdin/stdout adapter or exported responses, including Astra and Claude Fable.
+It does not silently choose a different model or send private workspace evidence
+to a provider. The included cases are synthetic.
 
-Alternatively, copy the agent definition for a Copilot-optimized experience:
-
-```bash
-cp /tmp/ai-pm-skill/.github/agents/ai-pm-assessor.agent.md .github/agents/
+```sh
+python evals/evaluate.py export --out evals/packets
+python evals/evaluate.py grade evals/runs/candidate.json --baseline evals/runs/baseline.json
 ```
 
-## Usage
+Unit tests validate the harness and scoring rules. **They do not establish model
+quality.** No Astra/Fable live baseline is included. Establish and review one
+before claiming cross-model consistency or approving a model change.
 
-Once installed, invoke it when you want to:
+## Migration and provenance
 
-- Benchmark a PM team's AI adoption
-- Identify the highest-leverage gaps in AI-assisted workflows
-- Plan where to invest in AI tooling for a product team
-- Compare practices against industry benchmarks from leading AI-native companies
+Release 1.0.0 shortens the skill entrypoint, extracts a normative rubric and
+reporting contract, removes host-specific tool requirements, and makes scoring
+and uncertainty explicit. This intentionally changes old scoring semantics:
+rescore historical evidence before comparing scores.
 
-## Files
-
-- `.claude/skills/ai-pm-maturity-assessment/SKILL.md` — Skill definition, rubric, assessment workflow, and output format (works with Claude Code and GitHub Copilot)
-- `.github/agents/ai-pm-assessor.agent.md` — Custom agent definition for GitHub Copilot
-- `AI in Product Management — Lifecycle Rubric & Benchmark Guide.md` — Full rubric with sourcing and best-practice signals for each phase
-
-## Sources
-
-The rubric synthesizes practices from 40+ episodes of Lenny's Podcast (Jan 2025–Apr 2026), drawing from practitioners at Anthropic, OpenAI, Microsoft, LinkedIn, Airtable, Vercel, Reforge, Figma, Intercom, and others.
+The original podcast-based [benchmark guide](AI%20in%20Product%20Management%20%E2%80%94%20Lifecycle%20Rubric%20%26%20Benchmark%20Guide.md)
+and [April 2026 example](examples/ai-pm-maturity-assessment-example.md) remain as
+historical material, not current scoring instructions or regression goldens.
+See [design notes and sources](docs/design.md). There is no license grant in the
+original repository; this change does not invent one in the manifest.

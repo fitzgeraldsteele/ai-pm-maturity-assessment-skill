@@ -1,3 +1,5 @@
+> Historical pre-1.0 example (April 2026). Scores, labels, weights, and evidence treatment are not compatible with rubric 1.0.0. Retained for context; do not use as an evaluation golden or current template.
+
 # AI in Product Management — Maturity Assessment
 
 **Team:** Wan Shi Tong Platform Group

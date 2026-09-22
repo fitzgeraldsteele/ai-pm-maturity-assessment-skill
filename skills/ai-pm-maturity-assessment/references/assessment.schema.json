@@ -1,0 +1,248 @@
+{
+  "type": "object",
+  "properties": {
+    "rubric_version": {
+      "const": "1.0.0"
+    },
+    "team": {
+      "type": "string",
+      "minLength": 1
+    },
+    "domain": {
+      "type": "string",
+      "minLength": 1
+    },
+    "window": {
+      "type": "string",
+      "minLength": 1
+    },
+    "weight_rationale": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "date": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "kind": {
+            "enum": [
+              "artifact",
+              "interview"
+            ]
+          },
+          "excerpt": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "source",
+          "date",
+          "kind",
+          "excerpt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "phases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          },
+          "status": {
+            "enum": [
+              "scored",
+              "unknown",
+              "not_applicable"
+            ]
+          },
+          "score": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 5
+          },
+          "confidence": {
+            "enum": [
+              "observed",
+              "reported",
+              "mixed",
+              "insufficient"
+            ]
+          },
+          "weight": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "justification": {
+            "type": "string",
+            "minLength": 1
+          },
+          "gaps": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "next_step": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "score",
+          "confidence",
+          "weight",
+          "evidence_ids",
+          "justification",
+          "gaps",
+          "next_step"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 12,
+      "maxItems": 12
+    },
+    "aggregate": {
+      "type": "object",
+      "properties": {
+        "composite": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 5
+        },
+        "weighted_composite": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 5
+        },
+        "scored_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 12
+        },
+        "applicable_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 12
+        },
+        "unknown_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 12
+        },
+        "partial": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "composite",
+        "weighted_composite",
+        "scored_count",
+        "applicable_count",
+        "unknown_count",
+        "partial"
+      ],
+      "additionalProperties": false
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "next_actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "phase_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 12
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "action": {
+            "type": "string",
+            "minLength": 1
+          },
+          "suggested_owner": {
+            "type": "string",
+            "minLength": 1
+          },
+          "success_criterion": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "phase_ids",
+          "action",
+          "suggested_owner",
+          "success_criterion"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "rubric_version",
+    "team",
+    "domain",
+    "window",
+    "weight_rationale",
+    "evidence",
+    "phases",
+    "aggregate",
+    "limitations",
+    "next_actions"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

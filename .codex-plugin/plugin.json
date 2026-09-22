@@ -1,0 +1,16 @@
+{
+  "name": "ai-pm-maturity-assessment-skill",
+  "version": "1.0.0",
+  "description": "Evidence-based AI maturity assessments for product management teams.",
+  "author": {"name": "Fitzgerald Steele"},
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "AI PM Maturity Assessment",
+    "shortDescription": "Assess AI adoption across 12 PM phases",
+    "longDescription": "Assess observed practices, distinguish evidence gaps from non-adoption, and prioritize measurable improvements using a versioned rubric.",
+    "developerName": "Fitzgerald Steele",
+    "category": "Productivity",
+    "capabilities": ["Interactive"],
+    "defaultPrompt": ["Assess our PM team's AI maturity using the available evidence."]
+  }
+}
